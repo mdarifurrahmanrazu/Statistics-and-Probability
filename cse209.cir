@@ -1,0 +1,29 @@
+* CSE209 Multi-Stage Series-Parallel Divider (12V -> 9V, 5V, 2.5V)
+* Hierarchical resistive network with load test points
+V1  VIN  0    DC 12
+
+* Stage A: 12V -> ~9V
+RA1 VIN  VA   200
+RA2 VA   0    600
+
+* Stage B: ~9V -> ~5V
+RB1 VA   VB   200
+RB2 VB   0    250
+
+* Stage C: ~5V -> ~2.5V
+RC1 VB   VC   100
+RC2 VC   0    100
+
+* Optional: Test loads (enable/change to examine sag)
+* Uncomment and set RL values to match your “multiple load conditions”
+*RLA VA  0    4.7k
+*RLB VB  0    2.2k
+*RLC VC  0    1k
+
+*.step param VIN 11 13 1   ; If your PSpice supports parameter stepping
+*.param VIN=12
+*.ic V(VA)=9 V(VB)=5 V(VC)=2.5
+
+.op
+.print V(VA) V(VB) V(VC)
+.end
